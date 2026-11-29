@@ -1,0 +1,77 @@
+# Future Library (`future_library`)
+
+Status: Skill Selection Report sent, waiting for approval | Engine: `town-story-engine` | Started: 2026-11-29
+User request: idea #20, "In this town, the library contains books about events that haven't happened", 67 s.
+
+## Skill Selection Report
+
+**Concept and genre:** Eerie-funny "In this town" mystery with a twist. Library books show what will happen, and
+it always does. Emotions: curiosity in the hook, dread when the narrator finds a book about his mom, relief and a
+laugh at the end. Look: warm library by day, blue moonlit library for the climax.
+
+**Selected skills (skill: practical purpose: stages)**
+- `town-story-engine` + `make-town-video`: the render engine and its stage order (new, plan.json, voice, check,
+  preview, final). It has the user's cast, the PC voice settings and a shot checker. Stages: all production.
+- `town-story-scripts`: rule plus consequence in sentence 1, loophole planted by ~25 s and paid off, loved one in
+  danger by ~40 s, villain with a face, callback ending, 288-word budget (67 s x 4.3 words/s, within 5%),
+  scorecard >= 15/22. Stages: script, titles.
+- `STORY_PIPELINE.md` 0b/0c (hook): beat 1 shows the rule firing with big motion from frame 1 (a line is read
+  aloud and the event happens instantly). Stages: staging, check.
+- `STORY_PIPELINE.md` 0d (new sets) and prop library: no library set or book prop exists. Build a `library` set
+  (catalogue Bookshelf 15077805709, Wall Clock 116789605263815, desks and chairs) and props `book`,
+  `book_glowing`, `banana`. Stages: before staging.
+- `new-character`: a Librarian villain mixed from bundled clothes (no API key needed). Stage: characters.
+- `BOUNCE_ANIMATION_GUIDE.md` + `STYLE.md`: spring animation and grade stay locked; reactions (shock, scream)
+  on the reveal beats. Stages: staging, preview review.
+- Vault notes `Genre Playbook - Horror and Story` (build, spike, release; a signature sound),
+  `Stylized Lighting Recipes` (night = blue hue, less saturation, ambient about a third, still readable on a
+  phone), `Anticipation` (hold before each reveal). Stages: script rhythm, set lighting, staging.
+- `quality-score` with `rubrics/world.md`: independent score of the new library set (min 8.5) before it is used.
+  Stage: after the set is built.
+
+**Excluded (skill: why)**
+- `roblox-town-shorts`, `blocky-3d-story-video`: same genre, but a second engine adds nothing; the town engine has
+  the cast, voice and checker.
+- `2d-vintage-animation`, `2d-modern-animation`, `vox-documentary`: wrong look (flat cartoon, stick figure,
+  archival documentary).
+- `make-anim`: the engine's move library covers every action needed; no Roblox animation file is wanted.
+- `make-model`, `fwjelaa-blender-modeling`: no reference picture; book, banana and shelf are simple engine props.
+- `make-map`, `fwjelaa-worldbuilding`, `fwjelaa-vfx`: Roblox Studio tools; this video is not filmed in Studio.
+  The engine's own sparkle and camera kick cover the effect.
+- All game-code skills (DataStores, remotes, UI, monetization): not a game.
+
+**Extra techniques recommended**
+- Readable book page close-ups: the text on the page says the event before it happens, so the rule works with
+  the sound off.
+- A signature "rule fires" sound (page flip + sparkle) every time a book comes true.
+- Wall clock countdown to 6:00 for the climax (ticking accent, counter on screen).
+- Lighting shift from warm day to blue after-hours library for the climax.
+- Last shot mirrors the first (the banana), so a replay loops smoothly.
+
+**External software:** Blender, for drawing every frame (the engine renders in Blender EEVEE). Now runs in the
+cloud session through `bpy` 5.3 (CPU, slower) or on the user's PC (Blender 5.3).
+
+**References needed from user:** none. Optional: a picture if the Librarian must look a certain way; an
+instrumental music file (otherwise an automatic bed is made); a voice recording to replace Kokoro.
+
+## Story direction (to confirm before the full script)
+- Rule: library books show things that haven't happened yet, and they always come true.
+- Hook: a kid reads "Jax slips on a banana" and Jax falls that instant.
+- Me: Leo (red). Book found with Leo's name; inside: "At 6:00, Mom disappears."
+- Villain: the Librarian, strict about due dates.
+- Loophole (said like trivia early): an overdue book never comes true.
+- Climax: Leo hides Mom's book while the Librarian hunts him; the clock passes the due time; Mom stays.
+- Button: the next day Leo reads one book on purpose: "Jax slips on a banana." Callback to frame 1.
+
+## Approved decisions
+- (none yet)
+
+## Done
+- Blender 5.3 (`bpy`) set up headless in the cloud session; engine `setup_check` passes; Kokoro voice installed
+  and set to am_adam, speed 1.2, pitch 1.35.
+
+## Open issues
+- Cloud render speed being measured with the demo.
+
+## Next step
+- User approves the report and direction, then the full script (288 words) is written.

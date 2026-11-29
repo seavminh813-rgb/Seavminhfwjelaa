@@ -5,7 +5,10 @@ Update during production, not only at the end. One file per story in `stories/<s
 
 ## Current state (2026-11-29)
 - Story production system adopted (`SYSTEM.md`). Skill library inspected (`SKILL_LIBRARY.md`).
-- No story started yet. Waiting for the user's first concept.
+- Story 1: `stories/future-library.md` (idea #20, 67 s). Report sent, waiting for approval.
+- Cloud Blender: `bpy` 5.3.0 in a uv venv + `/usr/local/bin/blender` shim (runs `-b --python`); Mesa EGL libs
+  installed via apt so EEVEE renders on CPU. Kokoro model downloads from GitHub releases work; Microsoft (edge)
+  voice host is blocked here. All of this is lost when the container resets: redo it (see story file "Done").
 
 ## Environment facts
 - Repo: `seavminh813-rgb/Seavminhfwjelaa`, working branch `claude/fervent-darwin-devjt2` (not merged to main).
