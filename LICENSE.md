@@ -16,6 +16,10 @@ The packs `make-map`, `make-anim` and `make-model`, the UI kit and the VFX metho
 | Short quotations from the Roblox Creator Documentation, where a note quotes it to cite a fact | Notes labelled `Roblox docs` | CC BY 4.0, © Roblox Corporation (github.com/Roblox/creator-docs) |
 | Links to official documentation and other sites | `46 Resource Library/` | Links only; the linked pages belong to their owners |
 | Free (CC0) props, textures and HDRIs used by `make-map` | `skills/make-map/CREDITS.md` | As listed there |
+| 2D Vintage and 2D Modern animation skills and shared tools (Lumenstick Studio) | `skills/2d-vintage-animation/`, `skills/2d-modern-animation/`, `skills/animation-setup/`, `animation-studio/` | MIT, see `animation-studio/LICENSE`; bundled libraries in `animation-studio/licenses/THIRD-PARTY.md` |
+| Blocky 3D story video skill | `skills/blocky-3d-story-video/` | No license file supplied; Poppins font is OFL (`template/public/fonts/OFL-Poppins.txt`); sounds as listed in `extra-sounds/credits.json` and `template/sfx/credits.json` |
+| Roblox Town Shorts skill | `skills/roblox-town-shorts/` | No license file supplied |
+| Vintage Dossier documentary pack | `skills/vox-documentary/pack/` | No license file supplied |
 
 Roblox, Roblox Studio and related marks belong to Roblox Corporation. This vault is not affiliated with or
 endorsed by Roblox Corporation. Blender is a trademark of the Blender Foundation. Obsidian is a trademark of

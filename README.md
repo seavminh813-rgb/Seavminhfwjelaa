@@ -35,6 +35,7 @@ Made by fwjelaa (FWJ STUDIOS). Join the Discord: https://discord.gg/GgV7TWpwd9
 | Knowledge | `fwjelaa` (finds the right notes for each task), `fwjelaa-lookup` agent |
 | Maps | `make-map` (builds a walkable map in Studio and checks it), `fwjelaa-worldbuilding` |
 | Animation | `make-anim` (R6/R15 from a clip or a description, verified against Blender) |
+| Story videos | `blocky-3d-story-video` (blocky-avatar story shorts), `roblox-town-shorts` ("In this town..." R6 shorts), `2d-vintage-animation`, `2d-modern-animation` (needs the separate aiTrends 2D Studio plugin), `vox-documentary` (Vintage Dossier documentaries), `animation-setup` (installs Node, Python, ffmpeg) |
 | Models | `make-model` (picture → Roblox model), `fwjelaa-blender-modeling`, `fwjelaa-asset-import` |
 | UI | `fwjelaa-ui`, `fwjelaa-ui-builder`, `fwjelaa-figma` |
 | VFX and sound | `fwjelaa-vfx`, `fwjelaa-sfx` |
