@@ -1,6 +1,6 @@
 # Future Library (`future_library`)
 
-Status: script approved; building library set and props | Engine: `town-story-engine` | Started: 2026-11-29
+Status: script v3 approved; building library set and props | Engine: `town-story-engine` | Started: 2026-11-29
 User request: idea #20, "In this town, the library contains books about events that haven't happened", 67 s.
 
 ## Skill Selection Report
@@ -66,9 +66,13 @@ instrumental music file (otherwise an automatic bed is made); a voice recording 
 ## Approved decisions
 - 2026-11-29: Skill Selection Report and story direction approved by user.
 - 2026-11-29: Script v1 approved as is (title "Overdue"). No "comment below" call to action at the end (user dropped it).
+- 2026-11-29: After the Xenost study (`references/xenost-videos.md`) user chose: script v3 = v2 comeback
+  ("Shh, Miss Hush. This is a library.") + question ending "What would your book say? Comment it." (308 words,
+  67.0 s at 4.6 words/s); title "Library books tell the FUTURE!" (title = sentence 1); captions ALL CAPS high
+  (plan.json `"captions": "caps_high"`, new style in post.py); set gets posters, QUIET signs, DUE 6:00 stamp.
 
 ## Script
-Draft v1 (288 words, 17/22): `future-library.script.txt`; pictures table in
+Current: v3 (308 words) in `future-library.script.txt`; pictures table in
 `skills/town-story-engine/scripts/future_library.md`. Title options: Overdue, Due at Six, Spoiler Alert.
 
 ## Done

@@ -44,6 +44,9 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+# "word_caps": same word captions in ALL CAPS, high on screen (baseline 17 % down) so faces and action in the lower
+# two-thirds stay clear. Opt in per clip with "captions": "caps_high" in plan.json (2026-11-29, Xenost study).
+STYLES["word_caps"] = dict(STYLES["word"], base=0.17)
 _font_cache = {}
 
 
