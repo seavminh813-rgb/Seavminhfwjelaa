@@ -5,6 +5,7 @@
 - Added story-video skills: `blocky-3d-story-video`, `roblox-town-shorts`, `2d-vintage-animation`,
   `2d-modern-animation`, `animation-setup` and `vox-documentary` (Vintage Dossier pack). Shared Lumenstick tools
   live in `animation-studio/tools`.
+- Added `town-story-engine`: local Python + Blender pipeline for "In this town..." Roblox story Shorts.
 
 ## 0.1.0 (2026-11-01)
 

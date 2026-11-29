@@ -19,6 +19,7 @@ The packs `make-map`, `make-anim` and `make-model`, the UI kit and the VFX metho
 | 2D Vintage and 2D Modern animation skills and shared tools (Lumenstick Studio) | `skills/2d-vintage-animation/`, `skills/2d-modern-animation/`, `skills/animation-setup/`, `animation-studio/` | MIT, see `animation-studio/LICENSE`; bundled libraries in `animation-studio/licenses/THIRD-PARTY.md` |
 | Blocky 3D story video skill | `skills/blocky-3d-story-video/` | No license file supplied; Poppins font is OFL (`template/public/fonts/OFL-Poppins.txt`); sounds as listed in `extra-sounds/credits.json` and `template/sfx/credits.json` |
 | Roblox Town Shorts skill | `skills/roblox-town-shorts/` | No license file supplied |
+| Town Story Engine | `skills/town-story-engine/` | MIT, see `skills/town-story-engine/LICENSE` |
 | Vintage Dossier documentary pack | `skills/vox-documentary/pack/` | No license file supplied |
 
 Roblox, Roblox Studio and related marks belong to Roblox Corporation. This vault is not affiliated with or
