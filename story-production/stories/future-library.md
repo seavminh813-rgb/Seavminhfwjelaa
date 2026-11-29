@@ -1,6 +1,6 @@
 # Future Library (`future_library`)
 
-Status: Skill Selection Report sent, waiting for approval | Engine: `town-story-engine` | Started: 2026-11-29
+Status: script written (288 words), waiting for script approval | Engine: `town-story-engine` | Started: 2026-11-29
 User request: idea #20, "In this town, the library contains books about events that haven't happened", 67 s.
 
 ## Skill Selection Report
@@ -64,14 +64,21 @@ instrumental music file (otherwise an automatic bed is made); a voice recording 
 - Button: the next day Leo reads one book on purpose: "Jax slips on a banana." Callback to frame 1.
 
 ## Approved decisions
-- (none yet)
+- 2026-11-29: Skill Selection Report and story direction approved by user.
+
+## Script
+Draft v1 (288 words, 17/22): `future-library.script.txt`; pictures table in
+`skills/town-story-engine/scripts/future_library.md`. Title options: Overdue, Due at Six, Spoiler Alert.
 
 ## Done
 - Blender 5.3 (`bpy`) set up headless in the cloud session; engine `setup_check` passes; Kokoro voice installed
   and set to am_adam, speed 1.2, pitch 1.35.
 
 ## Open issues
-- Cloud render speed being measured with the demo.
+- Cloud render pace: ~7.5 s per frame at 540x960 with 4 jobs (demo). 67 s preview ~3 h here; final 1080x1920
+  likely 10+ h here. Final render should run on the user's PC.
+- To build before staging: library set, props book/book_glowing (page text, blank swap)/banana/umbrella,
+  bookcase tip-over, Miss Hush character. Check: dropping props with height, door swing, throw.
 
 ## Next step
-- User approves the report and direction, then the full script (288 words) is written.
+- User approves the script, then build the library set and props, then plan.json.
