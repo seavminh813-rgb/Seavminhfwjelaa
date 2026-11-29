@@ -1,6 +1,6 @@
 # Future Library (`future_library`)
 
-Status: script written (288 words), waiting for script approval | Engine: `town-story-engine` | Started: 2026-11-29
+Status: script approved; building library set and props | Engine: `town-story-engine` | Started: 2026-11-29
 User request: idea #20, "In this town, the library contains books about events that haven't happened", 67 s.
 
 ## Skill Selection Report
@@ -65,6 +65,7 @@ instrumental music file (otherwise an automatic bed is made); a voice recording 
 
 ## Approved decisions
 - 2026-11-29: Skill Selection Report and story direction approved by user.
+- 2026-11-29: Script v1 approved as is (title "Overdue"). No "comment below" call to action at the end (user dropped it).
 
 ## Script
 Draft v1 (288 words, 17/22): `future-library.script.txt`; pictures table in
@@ -81,4 +82,4 @@ Draft v1 (288 words, 17/22): `future-library.script.txt`; pictures table in
   bookcase tip-over, Miss Hush character. Check: dropping props with height, door swing, throw.
 
 ## Next step
-- User approves the script, then build the library set and props, then plan.json.
+- Build the library set and props, score the set, then plan.json.
