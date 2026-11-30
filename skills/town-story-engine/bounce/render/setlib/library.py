@@ -176,9 +176,9 @@ def build(rng, lk):
     cutaway(Cl.build(shadows=False), (0, 0, H), (0, 0, -1))
     if night:
         # moonlight through the left windows, a cold fill, the desk lamp and a green exit sign
-        K.area_light((X0 + 2.0, -2.5, 8.0), (4.0, 12.0), 900.0, "#8fa8ff", shadow=True,
+        K.area_light((X0 + 2.0, -2.5, 8.0), (4.0, 12.0), 3200.0, "#9db4ff", shadow=True,
                      rot=(0.0, math.radians(90), 0.0))
-        K.area_light((1.0, 4.0, H - 0.5), (16.0, 10.0), 120.0, "#5a6cc0", shadow=False, square=True)
+        K.area_light((1.0, 4.0, H - 0.5), (16.0, 10.0), 900.0, "#8a9ce0", shadow=False, square=True)   # faces readable (PC review)
         S.point((-5.8, -5.7, 3.9), "#ffd98a", 160.0, 0.3)
         E = Batch("lb_exit")
         E.box((X1 - 0.35, 7.0, 10.5), (0.1, 2.2, 0.9), emit_mat("lb_exitsign", "#22c55e", 4.0))

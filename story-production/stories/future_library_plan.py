@@ -318,6 +318,36 @@ beats[27]["do"] = [{"who": "hush", "do": "hold", "item": "book_leo", "at": 0, "u
 beats[27]["place"] = {"hush": [9.5, -1.0, -15], "leo": [5.0, -1.0, 15]}
 beats[27]["not_shown"] = {"hands": "the book jumps from her hand to his on 'grabbed' (handover, both facing camera)"}
 
+
+# ---- preview review fixes (PC preview 2026-11-30): framing, empty shots, camera inside Leo, dark night shots
+beats[0]["shots"] = [{"at": 0, "on": "prop:book", "size": "medium", "height": "chest", "az": 20},   # book falls INTO frame
+                     {"at": "w2", "on": "prop:book", "size": "close", "height": "chest", "az": 0},
+                     {"at": "w6", "on": ["leo", "jax"], "size": "medium", "height": "chest", "az": -20}]
+beats[1]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "chest", "az": -15},
+                     {"at": "w6", "on": ["jax", "prop:banana"], "size": "medium", "height": "chest", "az": 10}]
+beats[2]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "ground", "az": 20, "follow": True}]
+beats[5]["shots"] = [{"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 0}]
+beats[6]["shots"] = [{"at": 0, "on": "leo", "size": "medium", "height": "high", "az": 0}]
+for i in (8, 9, 10):                              # held book/page sits in the right hand: medium, centred
+    beats[i]["shots"] = [{"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 0}]
+beats[10]["shots"].append({"at": "w6", "on": "leo", "size": "close", "height": "chest", "az": 0})
+beats[12]["shots"] = [{"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 15},
+                      {"at": "w5", "on": "hush", "size": "medium", "height": "chest", "az": 0},     # desk + stamp + villain
+                      {"at": "w10", "on": "leo", "size": "close", "height": "chest", "az": -15}]
+beats[18]["props"] = [
+    {"prop": "book_leo", "name": "thrown book", "hide": "w3",
+     "path": [[0, -5.0, -1.0, 0, 2.0, 0], ["w3", -6.5, -3.0, 0, 0.1, 90]]},
+    {"prop": "book_leo", "name": "book", "pos": [-6.5, -3.0, 0.1], "yaw": 0, "show": "w3"}]
+beats[18]["shots"] = [{"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 0},
+                      {"at": "w3", "on": "prop:book", "size": "medium", "height": "high", "az": 35}]
+beats[19]["shots"] = [{"at": 0, "on": "hush", "size": "medium", "height": "chest", "az": 0}]
+beats[29]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "chest", "az": 0, "world_az": True},
+                      {"at": "w2", "on": "prop:bookcase", "size": "medium", "height": "chest", "az": 25},
+                      {"at": "w6", "on": "hush", "size": "medium", "height": "chest", "az": 0}]
+for i in (26, 30, 33):                            # clocks: whole face in frame
+    beats[i]["shots"] = [{"at": 0, "on": "prop:clock", "size": "medium", "height": "chest", "az": 0}]
+beats[41]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "chest", "az": 0, "pose_at": "w1"}]
+
 for b in beats:                                  # moving props start where their path starts
     for pr in b.get("props", []):
         if pr.get("path") and "pos" not in pr:
