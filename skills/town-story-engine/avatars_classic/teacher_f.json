@@ -1,0 +1,20 @@
+{
+  "name": "teacher_f",
+  "role": "the teacher (woman)",
+  "height": 1.15,
+  "body_colors": {
+    "head": "#EDBE98",
+    "torso": "#EDBE98",
+    "left_arm": "#EDBE98",
+    "right_arm": "#EDBE98",
+    "left_leg": "#EDBE98",
+    "right_leg": "#EDBE98"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [
+    10154313766
+  ],
+  "shirt": 126462784559736,
+  "pants": 6432414011,
+  "note": "built without Roblox by mixing body.png regions (like=nora, shirt=teacher, pants=teacher)"
+}
