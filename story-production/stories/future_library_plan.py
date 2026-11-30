@@ -383,6 +383,10 @@ beats[41]["do"][1]["direction"] = 1               # fall away from Leo
 beats[0]["shots"][0]["az"] = -30
 beats[41]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "chest", "az": 65, "pose_at": "w1"}]
 
+
+# ---- round 2d: beat 41 head hit the frame edge with the PC's voice timings: wider side shot, framed on both
+beats[41]["shots"] = [{"at": 0, "on": ["jax", "leo"], "size": "wide", "height": "chest", "az": 40, "pose_at": "w1"}]
+
 for b in beats:                                  # moving props start where their path starts
     for pr in b.get("props", []):
         if pr.get("path") and "pos" not in pr:
