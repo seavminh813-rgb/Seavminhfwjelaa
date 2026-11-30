@@ -86,6 +86,28 @@ class Kit:
         bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
         return self._ob(bm, color, loc, (0, 0, 0), rough, emit, 0.0, True)
 
+    def text(self, body, loc, size, color, rot=(90, 0, 180), emit=0.0, extrude=0.01):
+        """Flat readable text (font curve) parented to the prop, facing +y and reading left-to-right from the camera
+        (which looks toward -y, so screen-left is +x)."""
+        import os
+        cu = bpy.data.curves.new(self.name + "_txt", "FONT")
+        cu.body = body
+        cu.size = size
+        cu.extrude = extrude
+        cu.align_x, cu.align_y = "CENTER", "CENTER"
+        try:
+            cu.font = bpy.data.fonts.load(os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf"),
+                                          check_existing=True)
+        except Exception:
+            pass
+        ob = bpy.data.objects.new(self.name + "_txt", cu)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = self.root
+        ob.location = loc
+        ob.rotation_euler = tuple(math.radians(a) for a in rot)
+        ob.data.materials.append(_m(color, 0.6, emit))
+        return ob
+
 
 # ------------------------------------------------------------------ hand props
 
@@ -649,12 +671,167 @@ def door_locked(k):
     k.box((0.13, 0.08, 0.32), (0, 0.84, 2.83), "#111827", rough=0.8, bevel=0.02)
 
 
+# ------------------------------------------------------------------ library ("Library books tell the FUTURE!", 2026-11-29)
+# Books are held upright facing +y (cover or open spread toward the camera). Open books show readable page text so a
+# close-up tells the rule with the sound off.
+
+def _book_closed(k, cover="#7f1d1d", band="#ca8a04", title=None, glow=False):
+    k.box((1.3, 0.34, 1.7), (0, 0, 0.85), cover, rough=0.55, bevel=0.04)
+    k.box((1.18, 0.30, 1.6), (0.07, 0, 0.85), "#fff7e6" if not glow else "#fde68a", rough=0.8,
+          emit=1.6 if glow else 0.0, bevel=0.0)                                   # page block (visible edges)
+    k.box((1.3, 0.36, 0.12), (0, 0, 1.35), band, rough=0.4, bevel=0.0)
+    k.box((1.3, 0.36, 0.12), (0, 0, 0.35), band, rough=0.4, bevel=0.0)
+    if title:
+        k.text(title, (0, 0.185, 0.92), 0.36, "#fde68a")
+
+
+def _book_open(k, left="", right="", blank=False, glow=False):
+    page = "#ffffff" if blank else "#fff7e6"
+    k.box((2.7, 0.12, 1.75), (0, -0.04, 0.875), "#7f1d1d", rough=0.55, bevel=0.03)          # cover behind
+    for sx, rot in ((-0.66, -8), (0.66, 8)):
+        k.box((1.28, 0.08, 1.62), (sx, 0.06, 0.875), page, rot=(0, 0, rot), rough=0.85,
+              emit=1.2 if glow else 0.0, bevel=0.0)
+    k.box((0.06, 0.1, 1.62), (0, 0.08, 0.875), "#d6c7a8", rough=0.8, bevel=0.0)              # gutter
+    if blank:
+        return
+    for sx, body in ((0.66, left), (-0.66, right)):                     # screen-left page is +x
+        if body:
+            k.text(body, (sx, 0.13, 0.95), 0.125, "#1c1917")
+        else:                                                                              # filler lines
+            for i in range(6):
+                k.box((0.95, 0.02, 0.05), (sx, 0.11, 1.4 - i * 0.2), "#a8a29e", rough=0.9, bevel=0.0)
+
+
+def book(k):
+    """A closed red hardcover with gold bands."""
+    _book_closed(k)
+
+
+def book_leo(k):
+    """The narrator's book: his name on the cover."""
+    _book_closed(k, cover="#1e3a8a", title="LEO")
+
+
+def book_glow(k):
+    """A closed book whose pages glow (the rule firing)."""
+    _book_closed(k, glow=True)
+
+
+def book_open(k):
+    """An open book, filler text on both pages."""
+    _book_open(k)
+
+
+def page_jax(k):
+    _book_open(k, right="JAX SLIPS\nON A\nBANANA.")
+
+
+def page_pizza(k):
+    _book_open(k, right="TUESDAY:\nIT RAINS\nPIZZA.")
+
+
+def page_leo(k):
+    _book_open(k, left="LEO FINDS\nTHIS\nBOOK.", right="AT 6:00,\nMOM\nDISAPPEARS.")
+
+
+def book_blank(k):
+    """The same open book, every page gone blank (the story was cancelled)."""
+    _book_open(k, blank=True)
+
+
+def banana(k):
+    """A ripe banana (held, or lying on the floor)."""
+    for i, (y, z, r) in enumerate(((-0.45, 0.25, 0.15), (-0.15, 0.12, 0.18), (0.15, 0.1, 0.18), (0.45, 0.2, 0.15))):
+        k.sphere(r, (0, y, z + 0.05), "#facc15", scale=(1.0, 1.8, 1.0), rough=0.5)
+    k.cyl(0.05, 0.25, (0, -0.68, 0.38), "#57534e", rot=(60, 0, 0), bevel=0.0)
+
+
+def banana_peel(k):
+    """A banana peel lying flat, three flaps spread (the slip)."""
+    k.sphere(0.2, (0, 0, 0.08), "#facc15", scale=(1.0, 1.0, 0.5), rough=0.5)
+    for a in (0, 120, 240):
+        x, y = 0.45 * math.cos(math.radians(a)), 0.45 * math.sin(math.radians(a))
+        k.box((0.3, 0.7, 0.05), (x, y, 0.04), "#eab308", rot=(0, 0, a + 90), rough=0.55, bevel=0.02)
+
+
+def umbrella(k):
+    """An open umbrella, held up by the handle (canopy above the head)."""
+    k.cyl(0.05, 3.2, (0, 0, 1.6), "#1c1917", bevel=0.0)
+    k.cyl(1.9, 0.6, (0, 0, 3.3), "#2563eb", r2=0.15, sides=8, rough=0.5, bevel=0.0)
+    k.torus(0.18, 0.05, (0.18, 0, 0.05), "#1c1917", rot=(90, 0, 0))
+
+
+def _wall_clock(k, hh, mm):
+    """Big round wall clock, face toward +y, centre at z 1.6 (place with pos z = height of the centre - 1.6)."""
+    z = 1.6
+    k.cyl(1.55, 0.3, (0, 0, z), "#1c1917", rot=(90, 0, 0), sides=40, bevel=0.03)
+    k.cyl(1.38, 0.32, (0, 0.02, z), "#fffbeb", rot=(90, 0, 0), sides=40, bevel=0.0)
+    for i in range(12):
+        a = math.radians(i * 30)
+        L = 0.32 if i % 3 == 0 else 0.16
+        k.box((0.09, 0.05, L), (-1.12 * math.sin(a), 0.19, z + 1.12 * math.cos(a)), "#1c1917",
+              rot=(0, -i * 30, 0), bevel=0.0)
+    am = math.radians(mm * 6)                                         # minute hand
+    k.box((0.09, 0.05, 1.05), (-0.5 * math.sin(am), 0.22, z + 0.5 * math.cos(am)), "#1c1917",
+          rot=(0, -mm * 6, 0), bevel=0.0)
+    ah = math.radians((hh % 12) * 30 + mm * 0.5)                      # hour hand
+    k.box((0.13, 0.05, 0.7), (-0.33 * math.sin(ah), 0.24, z + 0.33 * math.cos(ah)), "#1c1917",
+          rot=(0, -((hh % 12) * 30 + mm * 0.5), 0), bevel=0.0)
+    k.cyl(0.1, 0.1, (0, 0.27, z), "#b91c1c", rot=(90, 0, 0), bevel=0.0)
+
+
+def clock_515(k):
+    _wall_clock(k, 5, 15)
+
+
+def clock_540(k):
+    _wall_clock(k, 5, 40)
+
+
+def clock_559(k):
+    _wall_clock(k, 5, 59)
+
+
+def clock_600(k):
+    _wall_clock(k, 6, 0)
+
+
+def bookcase(k):
+    """A free-standing bookcase full of books (6 x 2 x 9), for knocking over: path pitch 0 -> -90 tips it forward."""
+    r = random.Random(12)
+    k.box((6.0, 2.0, 0.3), (0, 0, 0.15), "#5c3a1c", bevel=0.04)
+    k.box((6.0, 2.0, 0.3), (0, 0, 8.85), "#5c3a1c", bevel=0.04)
+    for x in (-2.9, 2.9):
+        k.box((0.25, 2.0, 9.0), (x, 0, 4.5), "#5c3a1c", bevel=0.04)
+    k.box((6.0, 0.2, 9.0), (0, -0.9, 4.5), "#4a2e17", bevel=0.0)
+    for i in range(5):
+        z0 = 0.35 + i * 1.7
+        k.box((5.6, 1.8, 0.16), (0, 0, z0), "#6b4423", bevel=0.0)
+        x = -2.6
+        while x < 2.5:
+            w = r.uniform(0.3, 0.5)
+            h = r.uniform(1.0, 1.45)
+            k.box((w, 1.3, h), (x + w / 2, 0.2, z0 + 0.08 + h / 2),
+                  r.choice(("#b91c1c", "#1d4ed8", "#15803d", "#ca8a04", "#7c3aed", "#0f766e", "#be185d")),
+                  rough=0.65, bevel=0.0)
+            x += w + 0.03
+
+
+def due_stamp(k):
+    """A red 'DUE 6:00' stamp mark on a slip of paper (inserts and close-ups)."""
+    k.box((1.6, 0.04, 1.0), (0, 0, 0.5), "#fffbeb", rough=0.85, bevel=0.0)
+    k.box((1.3, 0.05, 0.6), (0, 0.01, 0.5), "#ffffff", rough=0.85, bevel=0.0)
+    k.text("DUE 6:00", (0, 0.05, 0.5), 0.28, "#b91c1c")
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon padlock door_locked").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon padlock door_locked "
+    "book book_leo book_glow book_open page_jax page_pizza page_leo book_blank banana banana_peel umbrella clock_515 "
+    "clock_540 clock_559 clock_600 bookcase due_stamp").split()}
 
 
 def build(name, parent=None):

@@ -74,6 +74,24 @@ PROPS = {
     # slammed_doors (2026-11-29)
     "padlock":      dict(size=(2.2, 0.9, 2.8)),
     "door_locked":  dict(size=(4.6, 1.1, 6.8)),
+    # library ("Library books tell the FUTURE!", 2026-11-29): books held upright, cover/spread toward the camera
+    "book":         dict(size=(1.3, 0.36, 1.7), hand=True),
+    "book_leo":     dict(size=(1.3, 0.36, 1.7), hand=True),
+    "book_glow":    dict(size=(1.3, 0.36, 1.7), hand=True),
+    "book_open":    dict(size=(2.7, 0.2, 1.75), hand=True),
+    "page_jax":     dict(size=(2.7, 0.2, 1.75), hand=True),
+    "page_pizza":   dict(size=(2.7, 0.2, 1.75), hand=True),
+    "page_leo":     dict(size=(2.7, 0.2, 1.75), hand=True),
+    "book_blank":   dict(size=(2.7, 0.2, 1.75), hand=True),
+    "banana":       dict(size=(0.4, 1.4, 0.5), hand=True),
+    "banana_peel":  dict(size=(1.1, 1.1, 0.12)),
+    "umbrella":     dict(size=(3.8, 3.8, 3.6), hand=True, grip=(0.0, 0.0, -0.2)),
+    "clock_515":    dict(size=(3.1, 0.35, 3.1)),
+    "clock_540":    dict(size=(3.1, 0.35, 3.1)),
+    "clock_559":    dict(size=(3.1, 0.35, 3.1)),
+    "clock_600":    dict(size=(3.1, 0.35, 3.1)),
+    "bookcase":     dict(size=(6.0, 2.0, 9.0)),
+    "due_stamp":    dict(size=(1.6, 0.06, 1.0)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -83,6 +101,8 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "library": {"front_desk": (-12.8, -6.6, -5.2, -4.4, 3.4), "table_l": (1.7, -4.3, 7.3, -1.7, 3.12),
+                "table_r": (1.7, 3.2, 7.3, 5.8, 3.12)},
 }
 
 
@@ -93,6 +113,8 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "library": {"table_l1": (2.9, -5.3, 0.0, 1.6), "table_l2": (6.1, -5.3, 0.0, 1.6),       # far side, face camera
+                "table_r1": (2.9, 2.2, 0.0, 1.6), "table_r2": (6.1, 2.2, 0.0, 1.6)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 
