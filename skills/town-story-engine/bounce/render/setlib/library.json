@@ -1,0 +1,10 @@
+{
+  "use": "library, books, bookshelves, librarian, front desk, returning or checking out books, reading tables, quiet room",
+  "look": "room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-10, -6, 10, 6],
+  "regions": [],
+  "lanes": [[-14, 7.5, 10, 7.5]],
+  "spots": [[2.0, -1.0, 200], [-14.0, 3.0, 150]]
+}

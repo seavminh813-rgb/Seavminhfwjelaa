@@ -1,0 +1,15 @@
+{
+  "use": "the same library after closing time, lights off, moonlight, dark aisles, a chase in the dark",
+  "look": "hall_night",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [
+    -10,
+    -6,
+    10,
+    6
+  ],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}
