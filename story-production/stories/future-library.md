@@ -95,6 +95,14 @@ Current: v3 (308 words) in `future-library.script.txt`; pictures table in
   (handover), table (set's reading table), hugged (hold pose), give (spoken).
 - Cast: leo=red, jax=jax, mom=mom, teacher=teacher_f, hush=misshush.
 
+## Preview reviews (2026-11-30)
+- PC preview 1: framing problems in beats 0, 1, 2, 5, 6, 8, 10, 12, 18, 19, 26, 29, 30, 33, 41; night too dark.
+  Fixed in `5a87572` (shots, new look `lib_night`).
+- PC preview 2: still wrong 0 (Jax's hoodie in front, close shot saw only the book's top), 18 (camera under the bed),
+  41 (chair backs; both tables were one occluder). Fixed: actors moved, book lands by the bed, one occluder per
+  table, side view of the callback fall. Verified with cloud test renders (`future-library_fix_beats_0_41.jpg`).
+- Quick 1080 upscale of preview 2 on the PC: `bounce/clips/future_library/out_1080_quick.mp4` (not the final).
+
 ## Done
 - Blender 5.3 (`bpy`) set up headless in the cloud session; engine `setup_check` passes; Kokoro voice installed
   and set to am_adam, speed 1.2, pitch 1.35.

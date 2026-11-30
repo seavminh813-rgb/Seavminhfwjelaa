@@ -129,8 +129,8 @@ def build(rng, lk):
     S.occluder(D2.build(shadows=False))
 
     # reading tables (screen-right) + chairs
-    T = Batch("lb_tables")
     for (x, y) in ((4.5, -3.0), (4.5, 4.5)):
+        T = Batch("lb_table%d" % int(y))                             # one occluder per table (tight hide boxes)
         T.box((x, y, 3.0), (6.0, 3.0, 0.25), wood)
         for (dx, dy) in ((-2.7, -1.3), (2.7, -1.3), (-2.7, 1.3), (2.7, 1.3)):
             T.box((x + dx, y + dy, 1.45), (0.3, 0.3, 2.9), dark)
@@ -143,7 +143,7 @@ def build(rng, lk):
                 T.box((x + dx, cy + side * 0.65, 2.6), (1.6, 0.15, 2.0), wood)
         for i in range(3):                                           # open books on the tables
             T.box((x - 1.5 + i * 1.5, y + rng.uniform(-0.5, 0.5), 3.17), (1.0, 0.75, 0.08), mat("lb_page", "#fafaf9", 0.8))
-    S.occluder(T.build())
+        S.occluder(T.build())
 
     # two free-standing shelf aisles at the far right ("the very last shelf")
     for x in (12.5, 16.0):                                          # one occluder per unit (tight boxes)

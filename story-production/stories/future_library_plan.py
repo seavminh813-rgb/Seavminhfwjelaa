@@ -348,6 +348,41 @@ for i in (26, 30, 33):                            # clocks: whole face in frame
     beats[i]["shots"] = [{"at": 0, "on": "prop:clock", "size": "medium", "height": "chest", "az": 0}]
 beats[41]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "chest", "az": 0, "pose_at": "w1"}]
 
+
+# ---- preview round 2 fixes (diagnosed from cloud test renders of beats 0, 18, 41)
+# beat 0: Jax's hoodie filled the first frames, and the close shot only saw the book's top edge
+beats[0]["place"] = {"leo": [-5.0, 1.5, 25], "jax": [-1.8, 1.0, 10]}
+beats[0]["props"][0]["path"] = [[0, 3.5, -11.0, 0, 9.0, 0], ["w2", 3.5, -3.0, 0, 3.12, 0]]
+beats[0]["props"][0]["hide"] = "w2"
+beats[0]["props"][1]["show"] = "w2"
+beats[0]["do"][2] = {"who": "jax", "do": "point", "xy": [3.5, -3.0], "at": "w4"}
+beats[0]["shots"] = [{"at": 0, "on": "prop:book", "size": "wide", "height": "chest", "az": 30},
+                     {"at": "w3", "on": "prop:book", "size": "medium", "height": "chest", "az": 10},
+                     {"at": "w7", "on": ["leo", "jax"], "size": "medium", "height": "chest", "az": -10}]
+# beat 18: the book landed under the bed and the camera followed it in; land it by the bed, lying flat
+beats[18]["props"] = [
+    {"prop": "book_leo", "name": "thrown book", "hide": "w3",
+     "path": [[0, -4.6, -0.6, 0, 2.0, 0], ["w3", -5.0, -1.2, 30, 0.1, 90]]},
+    {"prop": "book_leo", "name": "book", "pos": [-5.0, -1.2, 0.1], "show": "w3",
+     "path": [["w3", -5.0, -1.2, 30, 0.1, 90]]}]
+beats[18]["shots"] = [{"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 0},
+                      {"at": "w3", "on": ["leo", "prop:book"], "size": "medium", "height": "high", "az": 25}]
+# beats 40-41: play the banana gag on the left of the rug, away from the right reading table's chairs
+for i in (40, 41):
+    beats[i]["place"] = {"leo": [-6.5, 1.0, 20], "jax": [-2.5, 1.0, -20]}
+    beats[i]["props"][0]["pos"] = [-1.8, 2.4, 0]
+beats[41]["do"][0]["to"] = [-2.0, 2.0]
+
+
+# ---- round 2b: spacing
+beats[0]["place"] = {"leo": [-6.0, 1.5, 25], "jax": [-1.5, 1.0, 10]}
+beats[41]["do"][1]["direction"] = 1               # fall away from Leo
+
+
+# ---- round 2c (cloud test render): camera away from Jax in the hook; side view of the callback fall
+beats[0]["shots"][0]["az"] = -30
+beats[41]["shots"] = [{"at": 0, "on": "jax", "size": "medium", "height": "chest", "az": 65, "pose_at": "w1"}]
+
 for b in beats:                                  # moving props start where their path starts
     for pr in b.get("props", []):
         if pr.get("path") and "pos" not in pr:
