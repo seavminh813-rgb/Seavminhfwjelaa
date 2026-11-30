@@ -1,6 +1,6 @@
 # Future Library (`future_library`)
 
-Status: full video rendered (cloud 360x640, all fixes) and sent to user; 1080 final optional on PC | Engine: `town-story-engine` | Started: 2026-11-29
+Status: good-quality video sent to user (cloud 720x1280 render, upscaled to 1080x1920) | Engine: `town-story-engine` | Started: 2026-11-29
 User request: idea #20, "In this town, the library contains books about events that haven't happened", 67 s.
 
 ## Skill Selection Report
@@ -104,6 +104,8 @@ Current: v3 (308 words) in `future-library.script.txt`; pictures table in
 - Quick 1080 upscale of preview 2 on the PC: `bounce/clips/future_library/out_1080_quick.mp4` (not the final).
 
 ## Done
+- 2026-11-30: cloud HQ render 720x1280, samples 12, 4 jobs: about 5.3 h of render time, then lanczos upscale to 1080x1920 (crf 17). Sent to user.
+  Cloud container shuts down when idle: keep a Bash background waiter running (re-arm every 2 h) and resume with `--segs`.
 - 2026-11-30: cloud render 360x640, samples 4, 4 jobs: 76 min for 67 s. Sent to user's phone (all fixes in).
 - Blender 5.3 (`bpy`) set up headless in the cloud session; engine `setup_check` passes; Kokoro voice installed
   and set to am_adam, speed 1.2, pitch 1.35.
