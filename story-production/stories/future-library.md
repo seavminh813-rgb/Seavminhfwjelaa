@@ -1,6 +1,6 @@
 # Future Library (`future_library`)
 
-Status: script v3 approved; building library set and props | Engine: `town-story-engine` | Started: 2026-11-29
+Status: set, props, characters built; next: voice + plan.json staging | Engine: `town-story-engine` | Started: 2026-11-29
 User request: idea #20, "In this town, the library contains books about events that haven't happened", 67 s.
 
 ## Skill Selection Report
@@ -75,6 +75,18 @@ instrumental music file (otherwise an automatic bed is made); a voice recording 
 Current: v3 (308 words) in `future-library.script.txt`; pictures table in
 `skills/town-story-engine/scripts/future_library.md`. Title options: Overdue, Due at Six, Spoiler Alert.
 
+## Built (2026-11-30)
+- Set `library` + `library_night` (`bounce/render/setlib/library.py`): back-wall shelves (own cutaway), front desk
+  (surface `front_desk`), reading tables (`table_l`, `table_r`, seats `table_l1/2`, `table_r1/2` facing camera),
+  shelf aisles at x 12.5/16 ("last shelf"), signs QUIET PLEASE / SHHH! / DUE DATES MATTER / RETURNS, wall clock pad
+  at (-1.3, -13.7, 8.4). Night: moonlight, desk lamp, exit sign. Test sheet `future-library_set_v1.jpg`.
+- Props (`proplib.py`/`propinfo.py`): book, book_leo, book_glow, book_open, page_jax, page_pizza, page_leo,
+  book_blank, banana, banana_peel, umbrella, clock_515/540/559/600 (place at pos z = centre - 1.6), bookcase (tip
+  with path pitch), due_stamp. Text faces +y, reads correctly. Test scene `bounce/scenes/libtest.py`.
+- Characters: `misshush` (grandma hair + glasses, principal suit), `teacher_f` (nora hair, teacher shirt/tie).
+  Built by mixing body.png regions (new_character.py needs a Windows Roblox install). Sheet `future-library_cast_v1.jpg`.
+- Cast plan: Leo = red, Jax = jax, Mom = mom, teacher = teacher_f, Miss Hush = misshush.
+
 ## Done
 - Blender 5.3 (`bpy`) set up headless in the cloud session; engine `setup_check` passes; Kokoro voice installed
   and set to am_adam, speed 1.2, pitch 1.35.
@@ -86,4 +98,4 @@ Current: v3 (308 words) in `future-library.script.txt`; pictures table in
   bookcase tip-over, Miss Hush character. Check: dropping props with height, door swing, throw.
 
 ## Next step
-- Build the library set and props, score the set, then plan.json.
+- Voice (Kokoro am_adam, target 67 s), plan.json with captions caps_high, check to 0 problems, preview.
