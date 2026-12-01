@@ -1,6 +1,6 @@
 # Never Hit LEVEL 0 (`level_zero`)
 
-Status: Skill Selection Report + script draft, waiting for approval | Engine: `town-story-engine` | Started: 2026-12-01
+Status: approved 2026-12-01; staged (check 0 problems), cloud render 720x1280 preview running | Engine: `town-story-engine` | Started: 2026-12-01
 User request: master prompt "In this world, your age determines your power" (the body of the prompt uses levels
 0-100 over each head, so the story uses levels; "age" only appears in the title line).
 
@@ -79,7 +79,7 @@ engine can show it today 1 (two new sets and the tag-swap effect).
 ## Characters (all new; checked against MEMORY.md "Used characters")
 | name | role | level tag | look (avatar mix) |
 |---|---|---|---|
-| Pax | me, narrator | LEVEL 0 (grey, flickering), later LEVEL 100 (gold) | small, plain grey tee, messy dark hair, worried default face |
+| Pax | me, narrator | LEVEL 0 (grey, flickering), later LEVEL 100 (gold) | small, light-blue tee, messy dark hair, worried default face |
 | Brick | bully, strongest player | LEVEL 100 (gold), later LEVEL 0 | tallest in the cast, red armor-look shirt, spiky hair, smug face |
 | Juno | kind kid, loved one at risk | LEVEL 3 (white) | tiny, yellow raincoat, two buns |
 | Vexa | Brick's squad | LEVEL 87 (purple) | purple jacket, ponytail, sunglasses accessory |
@@ -146,7 +146,7 @@ Lines: someone in the crowd "Bro is a glitch!"; Vexa "Level up, zero!"; Brick "N
   swap swoosh + flash, whistle-away.
 
 ## Approved decisions
-- (waiting)
+- 2026-12-01: user approved report and script ("okay do it now"); clean language.
 
 ## Next step
 User approves the report and script (or asks for changes / swearing), then: characters, sets, staging, check, render.
