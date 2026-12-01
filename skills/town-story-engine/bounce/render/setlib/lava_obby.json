@@ -1,0 +1,10 @@
+{
+  "use": "Forbidden Obby, lava, crumbling bridge over boiling lava, dead end, obby platforms, laser fight",
+  "look": "lava",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-14, -3, 5, 1],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}

@@ -844,9 +844,18 @@ def build_beat(plan, i):
         vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else [])
         if "hide" in sg:
             vis.append([at(sg["hide"]), False])
+        if sg.get("flicker"):                        # "flicker": 0.12 = blinks on/off (a dying HP bar)
+            end = at(sg["hide"]) if "hide" in sg else dur
+            tt, on = max(show, 0.0) + sg["flicker"] * 3, False
+            while tt < end:
+                vis.append([tt, on])
+                tt += sg["flicker"] * (1 if not on else 3)
+                on = not on
+            vis.sort(key=lambda v: v[0])
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                             size=sg.get("size", 1.0), name="sign"))
-        S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+        if sg.get("sfx", "ding"):                    # "sfx": null = silent (HP bars)
+            S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     for pr in b.get("props", []):
         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
             if pr.get("on"):

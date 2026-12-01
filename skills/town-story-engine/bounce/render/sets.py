@@ -99,6 +99,12 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
+LOOKS["lava"] = dict(LOOKS["dusk"],     # the Forbidden Obby (1 HP): dark red sky, hot orange glow, no blue haze
+    exposure=-0.25, contrast=0.12, haze=dict(color="#7a1f10", start=50.0, scale=120.0, max=0.6),
+    sun=dict(energy=1.6, elev=18.0, az=-60.0, color="#ff9a5a", angle=3.0),
+    ambient=dict(color="#c0604a", strength=0.6),
+    sky=[(0.0, "#ff7a3d"), (0.08, "#c2361b"), (0.3, "#5c1010"), (1.0, "#1a0606")],
+    clouds=[(0.5, "#6b1d12"), (0.75, "#a33a1f")])
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}

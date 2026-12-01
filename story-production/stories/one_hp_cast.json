@@ -1,0 +1,12 @@
+{
+ "nico":  {"head": "doctor", "torso": "kai", "arms": "kai", "legs": "theo", "shirt_hue": "#64748b", "height": 0.95},
+ "blaze": {"head": "mayor", "torso": "pizza_guy", "arms": "pizza_guy", "legs": "principal", "shirt_hue": "#eab308", "height": 1.05},
+ "tikka": {"head": "rosa", "torso": "lily", "arms": "lily", "legs": "rosa", "shirt_hue": "#ec4899", "height": 0.9},
+ "rook":  {"head": "milo", "torso": "dad_rain", "arms": "dad_rain", "legs": "dex", "shirt_hue": "#22c55e", "height": 0.95},
+ "ohp_x1": {"head": "skye", "torso": "mia", "arms": "mia", "legs": "lily", "shirt_hue": "#06b6d4"},
+ "ohp_x2": {"head": "gary", "torso": "dad", "arms": "dad", "legs": "theo", "shirt_hue": "#f97316"},
+ "ohp_x3": {"head": "holly", "acc": "holly", "torso": "ivy", "arms": "ivy", "legs": "mia", "shirt_hue": "#a855f7"},
+ "ohp_x4": {"head": "pizza_guy", "torso": "milo", "arms": "milo", "legs": "principal", "shirt_hue": "#ef4444"},
+ "ohp_x5": {"head": "lunchlady", "acc": "none", "torso": "nora", "arms": "nora", "legs": "dex", "shirt_hue": "#84cc16", "height": 0.9},
+ "ohp_x6": {"head": "pip", "torso": "tess", "arms": "tess", "legs": "ben", "shirt_hue": "#0ea5e9", "height": 0.85}
+}

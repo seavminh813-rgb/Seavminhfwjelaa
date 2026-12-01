@@ -868,6 +868,56 @@ def clipboard(k):
         k.box((0.75, 0.12, 0.05), (0, 0.03, 1.2 - i * 0.22), "#1c1917", bevel=0.0)
 
 
+# ------------------------------------------------------------------ 1 HP props (2026-12-01)
+
+def snowball(k):
+    """A packed snowball (held or thrown on a path)."""
+    k.sphere(0.45, (0, 0, 0.45), "#f8fafc", rough=0.9)
+
+
+def laser_gun(k):
+    """A chunky toy laser blaster (held; barrel points along +y from the hand)."""
+    k.box((0.45, 1.6, 0.55), (0, 0.5, 0.45), "#1f2937", rough=0.35, bevel=0.06)
+    k.box((0.3, 0.5, 0.75), (0, -0.05, 0.05), "#1f2937", rough=0.4, bevel=0.05)
+    k.cyl(0.18, 0.5, (0, 1.45, 0.45), "#ef4444", rot=(90, 0, 0), emit=3.0, bevel=0.0)
+    k.box((0.5, 0.9, 0.14), (0, 0.45, 0.78), "#ef4444", emit=1.5, bevel=0.02)
+
+
+def laser_bolt(k):
+    """A glowing red laser bolt, 3 studs long along +y (put it on a path; yaw 90 = travels along x)."""
+    k.cyl(0.16, 3.0, (0, 0, 0), "#ff2d2d", rot=(90, 0, 0), emit=12.0, bevel=0.0)
+    k.cyl(0.32, 2.6, (0, 0, 0), "#ff8a8a", rot=(90, 0, 0), emit=3.0, bevel=0.0)
+
+
+def heart(k):
+    """A big red shop heart (two spheres + a cone), face toward +y."""
+    k.sphere(0.6, (-0.42, 0, 1.4), "#e11d48", rough=0.3)
+    k.sphere(0.6, (0.42, 0, 1.4), "#e11d48", rough=0.3)
+    k.cyl(0.95, 1.2, (0, 0, 0.75), "#e11d48", r2=0.02, rot=(180, 0, 0), sides=4, rough=0.3, bevel=0.0)
+
+
+def plank(k):
+    """One wooden obby bridge plank (2.2 x 4 x 0.4, top at z 0.4)."""
+    k.box((2.0, 4.0, 0.4), (0, 0, 0.2), "#a16207", rough=0.7, bevel=0.05)
+    k.box((2.0, 0.15, 0.42), (0, 1.6, 0.21), "#713f12", rough=0.7, bevel=0.0)
+    k.box((2.0, 0.15, 0.42), (0, -1.6, 0.21), "#713f12", rough=0.7, bevel=0.0)
+
+
+def pixel(k):
+    """A small glowing avatar 'pixel' cube (deleted-account burst)."""
+    k.box((0.45, 0.45, 0.45), (0, 0, 0.22), "#facc15", emit=2.0, bevel=0.03)
+
+
+def pixel_blue(k):
+    k.box((0.45, 0.45, 0.45), (0, 0, 0.22), "#38bdf8", emit=2.0, bevel=0.03)
+
+
+def raindrop(k):
+    """One big cartoon raindrop."""
+    k.sphere(0.3, (0, 0, 0.3), "#7dd3fc", scale=(1.0, 1.0, 1.4), rough=0.1)
+    k.cyl(0.25, 0.5, (0, 0, 0.75), "#7dd3fc", r2=0.01, rough=0.1, bevel=0.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -876,7 +926,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon padlock door_locked "
     "book book_leo book_glow book_open page_jax page_pizza page_leo book_blank banana banana_peel umbrella clock_515 "
     "clock_540 clock_559 clock_600 bookcase due_stamp clock_255 clock_258 clock_300 school_bell whistle dodgeball "
-    "clipboard").split()}
+    "clipboard snowball laser_gun laser_bolt heart plank pixel pixel_blue raindrop").split()}
 
 
 def build(name, parent=None):

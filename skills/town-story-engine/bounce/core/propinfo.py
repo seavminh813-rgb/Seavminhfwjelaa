@@ -99,6 +99,14 @@ PROPS = {
     "whistle":      dict(size=(0.5, 0.8, 0.5), hand=True),
     "dodgeball":    dict(size=(1.6, 1.6, 1.6), hand=True),
     "clipboard":    dict(size=(1.2, 0.15, 1.6), hand=True),
+    "snowball":     dict(size=(0.9, 0.9, 0.9), hand=True),
+    "laser_gun":    dict(size=(0.6, 1.9, 1.0), hand=True),
+    "laser_bolt":   dict(size=(0.7, 3.0, 0.7)),
+    "heart":        dict(size=(2.2, 1.2, 2.0)),
+    "plank":        dict(size=(2.0, 4.0, 0.4)),
+    "pixel":        dict(size=(0.45, 0.45, 0.45)),
+    "pixel_blue":   dict(size=(0.45, 0.45, 0.45)),
+    "raindrop":     dict(size=(0.6, 0.6, 1.3)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
