@@ -24,4 +24,5 @@ Update during production, not only at the end. One file per story in `stories/<s
 
 ## Stories
 - future-library (idea #20, 67 s): finished, HQ video delivered 2026-11-30.
-- picked-last: started 2026-12-01.
+- picked-last: staged (check 0 problems), rendering on the PC.
+- one-hp: Skill Selection Report written 2026-12-01, waiting for approval.
