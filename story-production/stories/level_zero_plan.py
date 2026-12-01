@@ -360,6 +360,10 @@ def frame_shot(b, name, pos, size, at=0, sz="medium", h="chest", az=0, keep=Fals
     return s
 
 
+# ---- round 2 (cloud test renders): Level 100 turns to the lens after the punch, closer flight and swap shots
+beats[0]["do"].insert(1, {"who": "x1", "do": "turn", "yaw": 20, "at": "w4"})
+beats[0]["shots"][1] = {"at": "w6", "on": "x1", "size": "medium", "height": "ground", "az": 0}
+beats[8]["shots"][1]["height"] = "chest"
 beats[2]["shots"].append({"at": "w5", "on": "prop:sword", "size": "medium", "height": "high", "az": 0})
 beats[3]["place"].update({"x1": [-5.0, -7.0, 15], "x2": [5.0, -7.0, -15], "x3": [-10.0, -4.5, 40], "x5": [10.0, -4.5, -40]})
 beats[3]["shots"][1] = frame_shot(beats[3], "crowd", (0.0, -6.5, 3.0), (24.0, 4.0, 6.0), at="w6", sz="wide", h="high")
@@ -408,7 +412,7 @@ beats[23]["do"][3]["to"] = [5.2, 1.5]
 beats[23]["shots"][1] = {"at": "w4", "on": "brick", "size": "wide", "height": "chest", "az": 0, "follow": True}
 two = ((0.0, -7.0, 3.2), (9.5, 3.0, 6.5))
 beats[25]["shots"][0] = frame_shot(beats[25], "fight", *two)
-beats[28]["shots"][0] = frame_shot(beats[28], "swap", (0.0, -7.0, 5.0), (10.0, 3.0, 9.0), sz="wide")
+beats[28]["shots"][0] = frame_shot(beats[28], "swap", (0.0, -7.0, 6.0), (9.0, 3.0, 7.0), sz="medium")
 beats[28]["not_shown"] = {"flew": "the LEVEL 100 tag flies from his head to mine (moving sign)"}
 beats[28]["signs"][0]["path"] = [["w1", BR0[0], BR0[1], 8.0], ["w4", 0.0, -6.0, 11.5], ["w7", P0[0], P0[1], 8.2],
                                  ["w12", P0[0], P0[1], 6.9]]
