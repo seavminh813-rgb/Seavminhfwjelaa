@@ -18,5 +18,10 @@ Update during production, not only at the end. One file per story in `stories/<s
   demo, slammed_doors, im_fine_pigeon). PC session keeps notes in `Documents\SecondBrain\projects\town-story-engine.md`.
 - Known PC issue: Windows "python" Store alias breaks a stop hook; fix in App execution aliases.
 
+## Used characters (never reuse; see SYSTEM.md standing rule)
+- future-library: Leo (avatar `red`), Jax (`jax`), Mom (`mom`), the teacher (`teacher_f`), Miss Hush (`misshush`).
+- Avatar folders already seen on screen: red, jax, mom, teacher_f, misshush. New stories build new mixes.
+
 ## Stories
-(none yet)
+- future-library (idea #20, 67 s): finished, HQ video delivered 2026-11-30.
+- picked-last: started 2026-12-01.

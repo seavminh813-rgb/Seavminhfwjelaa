@@ -34,3 +34,9 @@ The skill library is a production team. Each story gets its own team. There is n
 - Claude cannot hear audio: the user judges voice, music and SFX levels.
 - The user's own script is used word for word.
 - Each engine's stage gates (user approves each step) stay in force.
+
+## Standing rule: fresh characters every story (user, 2026-12-01)
+Every new story gets completely new character names and new-looking characters (new avatar mixes, not a reused
+avatar folder under a new name). Never repeat a name or a character from an earlier story. Exception: a direct
+sequel, the same connected storyline, or the user explicitly asks for a returning character.
+Before naming anyone, check `MEMORY.md` > "Used characters" and add the new ones there.
