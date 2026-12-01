@@ -1,0 +1,44 @@
+{
+ "ozzie": {
+  "head": "remy",
+  "torso": "jax",
+  "arms": "jax",
+  "legs": "mia",
+  "shirt_hue": "#22c55e",
+  "height": 0.95
+ },
+ "wren": {
+  "head": "zoe",
+  "torso": "tess",
+  "arms": "tess",
+  "legs": "lily",
+  "shirt_hue": "#a855f7",
+  "height": 0.75
+ },
+ "coach_boulder": {
+  "head": "fogg",
+  "torso": "dad",
+  "arms": "dad",
+  "legs": "principal",
+  "shirt_hue": "#dc2626",
+  "pants_hue": "#1e3a8a",
+  "height": 1.2,
+  "acc": "none"
+ },
+ "trent": {
+  "head": "kai",
+  "torso": "remy",
+  "arms": "remy",
+  "legs": "dex",
+  "shirt_hue": "#2563eb",
+  "height": 1.05
+ },
+ "kevin": {
+  "head": "ben",
+  "torso": "milo",
+  "arms": "milo",
+  "legs": "ben",
+  "shirt_hue": "#14b8a6",
+  "height": 0.9
+ }
+}

@@ -824,6 +824,50 @@ def due_stamp(k):
     k.text("DUE 6:00", (0, 0.05, 0.5), 0.28, "#b91c1c")
 
 
+# ------------------------------------------------------------------ gym props (Picked Last, 2026-12-01)
+
+def clock_255(k):
+    _wall_clock(k, 2, 55)
+
+
+def clock_258(k):
+    _wall_clock(k, 2, 58)
+
+
+def clock_300(k):
+    _wall_clock(k, 3, 0)
+
+
+def school_bell(k):
+    """Red round school bell on a wall plate, face toward +y, centre at z 1.0 (striker under it)."""
+    k.box((1.6, 0.15, 1.6), (0, 0.0, 1.0), "#57534e", bevel=0.03)
+    k.cyl(0.85, 0.55, (0, 0.38, 1.0), "#dc2626", r2=0.75, rot=(90, 0, 0), sides=32, rough=0.25, bevel=0.03)
+    k.cyl(0.18, 0.2, (0, 0.72, 1.0), "#e7e5e4", rot=(90, 0, 0), rough=0.3, bevel=0.0)
+    k.box((0.14, 0.3, 0.5), (0, 0.45, 0.2), "#1c1917", bevel=0.0)
+
+
+def whistle(k):
+    """Silver coach's whistle on a red cord (held)."""
+    k.cyl(0.22, 0.4, (0, 0, 0.25), "#d4d4d8", rot=(0, 90, 0), rough=0.2, bevel=0.02)
+    k.box((0.2, 0.5, 0.18), (0, 0.35, 0.3), "#d4d4d8", rough=0.2, bevel=0.02)
+    k.torus(0.35, 0.04, (0, -0.2, 0.25), "#dc2626", rot=(90, 0, 0))
+
+
+def dodgeball(k):
+    """A red rubber gym ball (held or on the floor)."""
+    k.sphere(0.8, (0, 0, 0.8), "#dc2626", rough=0.45)
+    k.torus(0.8, 0.04, (0, 0, 0.8), "#991b1b", rot=(90, 0, 0))
+
+
+def clipboard(k):
+    """Coach's clipboard with the pick list (held, face toward +y)."""
+    k.box((1.2, 0.08, 1.6), (0, 0, 0.8), "#a16207", rough=0.6, bevel=0.02)
+    k.box((1.0, 0.1, 1.3), (0, 0.01, 0.75), "#fafaf9", rough=0.85, bevel=0.0)
+    k.box((0.5, 0.14, 0.18), (0, 0.02, 1.55), "#a8a29e", rough=0.3, bevel=0.0)
+    for i in range(5):
+        k.box((0.75, 0.12, 0.05), (0, 0.03, 1.2 - i * 0.22), "#1c1917", bevel=0.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -831,7 +875,8 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon padlock door_locked "
     "book book_leo book_glow book_open page_jax page_pizza page_leo book_blank banana banana_peel umbrella clock_515 "
-    "clock_540 clock_559 clock_600 bookcase due_stamp").split()}
+    "clock_540 clock_559 clock_600 bookcase due_stamp clock_255 clock_258 clock_300 school_bell whistle dodgeball "
+    "clipboard").split()}
 
 
 def build(name, parent=None):

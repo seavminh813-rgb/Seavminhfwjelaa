@@ -173,6 +173,27 @@ def backwards(a, s, e, dist):
                 "root.z": 0.05 * abs(k), "torso.pitch": -6}
 
 
+def launch_up(a, s, h=70.0, dur=0.9):
+    """Rocket straight up from s: z grows with u^2 (slow start, then gone through the roof)."""
+    @a.layer
+    def fn(actor, t):
+        if t <= s:
+            return {}
+        u = min(1.0, (t - s) / dur)
+        return {"root.z": h * u * u, "larm.swing": 170 * min(1.0, u * 4), "rarm.swing": 170 * min(1.0, u * 4),
+                "larm.raise": -8, "rarm.raise": -8}
+
+
+def rumble(a, s, e, amp=0.08):
+    """Feet shake in place from s to e (the floor under them is about to fire)."""
+    @a.layer
+    def fn(actor, t):
+        if t < s or t > e:
+            return {}
+        k = math.sin(t * 2 * math.pi * 17.0)
+        return {"root.x": amp * k, "root.z": 0.04 * abs(math.sin(t * 2 * math.pi * 11.0))}
+
+
 def reach_down(a, t):
     W.release(a, t - F)
     A.pose(a, t, {"torso.pitch": 42, "head.nod": 18, "rarm.swing": 75, "larm.swing": 20, "rarm.raise": 6}, dur=2 * F)
@@ -747,6 +768,30 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="whoosh", gain=0.5)
         elif verb == "land":
             fly_to(a, t, 0.0, d.get("dur", 0.45))
+        elif verb == "launch":                       # {"h": 70, "dur": 0.9}: crouch, then rocket up (gone)
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            W.release(a, t - 0.3)
+            A.pose(a, t - 0.25, {"torso.pitch": 18, "lleg.swing": 20, "rleg.swing": 20}, dur=4 * F,
+                   face=d.get("face", "scream"))
+            launch_up(a, t, d.get("h", 70.0), d.get("dur", 0.9))
+            a.show(t + d.get("dur", 0.9), False)
+            S.effect(t, "dust", pos=(px, py, 0.0), n=12, spread=2.6, size=0.8)
+            S.effect(t, "impact", pos=(px, py, 0.05), style="ground", radius=2.4)
+            S.effect(t, "flash", color="#fff7d6", half=1.5, peak=0.35, frames=4)
+            S.effect(t, "sfx", name="whoosh", gain=1.0)
+            S.effect(t + 0.05, "sfx", name="thud", gain=0.6)
+            for k in range(5):
+                S.effect(t + 0.08 * k, "dust", pos=(px, py, 1.5 + 6.0 * k * k / 4.0), n=4, spread=0.9, size=0.7)
+            reactions.append((t, a))
+        elif verb == "rumble":                       # {"until": "w5"}: shaking floor under someone
+            t_end = at(d["until"]) if "until" in d else t + 1.0
+            rumble(a, t, t_end, d.get("amp", 0.08))
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            tt = t
+            while tt < t_end:
+                S.effect(tt, "dust", pos=(px, py, 0.0), n=3, spread=1.4, size=0.4)
+                tt += 0.35
+            S.effect(t, "sfx", name="hit_soft_light", gain=0.5)
         elif verb == "hide":
             a.show(t, False)
         elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
@@ -838,7 +883,7 @@ def build_beat(plan, i):
         xs = [a.value("root.x", 0) for a in actors.values()] or [0]
         ys = [a.value("root.y", 0) for a in actors.values()] or [0]
         ko = (min(xs) - 8, min(ys) - 4, max(xs) + 8, max(ys) + 4)
-        avoid = tuple(set(cast.values()))           # extras never look like a story character
+        avoid = tuple(set(cast.values()) | set(plan.p.get("avoid_extras", [])))   # + earlier stories' faces
         if life[0]:
             crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid)
         if life[1]:

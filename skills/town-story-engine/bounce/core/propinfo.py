@@ -92,6 +92,13 @@ PROPS = {
     "clock_600":    dict(size=(3.1, 0.35, 3.1)),
     "bookcase":     dict(size=(6.0, 2.0, 9.0)),
     "due_stamp":    dict(size=(1.6, 0.06, 1.0)),
+    "clock_255":    dict(size=(3.1, 0.35, 3.1)),
+    "clock_258":    dict(size=(3.1, 0.35, 3.1)),
+    "clock_300":    dict(size=(3.1, 0.35, 3.1)),
+    "school_bell":  dict(size=(1.7, 0.8, 1.7)),
+    "whistle":      dict(size=(0.5, 0.8, 0.5), hand=True),
+    "dodgeball":    dict(size=(1.6, 1.6, 1.6), hand=True),
+    "clipboard":    dict(size=(1.2, 0.15, 1.6), hand=True),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

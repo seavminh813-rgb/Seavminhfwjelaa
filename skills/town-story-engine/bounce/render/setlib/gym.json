@@ -1,0 +1,10 @@
+{
+  "use": "school gym, gym class, picking teams, captains, coach, bleachers, basketball hoops, wall bars, school bell, hole in the roof",
+  "look": "hall",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-10, -6, 10, 6],
+  "regions": [],
+  "lanes": [[-16, 7.0, 16, 7.0]],
+  "spots": [[0.0, -1.0, 200], [-11.0, -6.0, 150]]
+}

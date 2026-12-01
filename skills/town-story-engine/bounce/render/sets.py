@@ -76,6 +76,12 @@ LOOKS["hall_night"] = dict(    # same rooms after hours: lights off, moonlight t
     ambient=dict(color="#5a6cc0", strength=0.9), lights=0.4, night=True)
 LOOKS["lib_night"] = dict(LOOKS["hall_night"], exposure=0.6,      # library after hours: brighter than hall_night
                          ambient=dict(color="#6f80d4", strength=1.15))  # so faces read on a phone (PC review 2026-11-30)
+LOOKS["space"] = dict(         # outer space (Picked Last): black-blue void, hard white sun, blue rim, no floor
+    exposure=0.2, sat=1.1, contrast=0.08, lift=(0.0, 0.0, 0.01),
+    bloom=0.6, bloom_threshold=0.85, bloom_size=0.6, haze=None,
+    dof=((16.0, 0.0), (10.0, 2.0), (5.5, 4.0)),
+    sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#ffffff", angle=2.0, shadow=False),
+    ambient=dict(color="#3b4a8a", strength=0.45), lights=1.0)
 LOOKS["room"] = dict(          # bedroom: warm lamp + window daylight
     exposure=0.3, sat=1.05, contrast=0.04, lift=(0.01, 0.0, 0.0),
     bloom=0.4, bloom_threshold=0.9, bloom_size=0.5, haze=None,
