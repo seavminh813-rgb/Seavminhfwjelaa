@@ -51,8 +51,8 @@ def build(rng, lk):
         land.box((x, y, z), (s, s * rng.uniform(0.5, 1.2), 0.8), g, yaw=rng.uniform(0, 90))
     land.build()
     ball("sp_moon", 7.0, (34.0, -60.0, 22.0), "#e5e7eb")
-    K.area_light((-30.0, 20.0, 30.0), (10.0, 10.0), 9000.0, "#ffffff", shadow=True,
+    K.area_light((-30.0, 20.0, 30.0), (10.0, 10.0), 16000.0, "#ffffff", shadow=True,
                  rot=(math.radians(55), 0.0, math.radians(-125)))
     K.area_light((20.0, -20.0, 10.0), (14.0, 14.0), 3000.0, "#60a5fa", shadow=False,
                  rot=(math.radians(80), 0.0, math.radians(45)))
-    S.point((0.0, 8.0, 8.0), "#ffffff", 250.0, 1.0)
+    S.point((0.0, 10.0, 8.0), "#ffffff", 900.0, 2.0)

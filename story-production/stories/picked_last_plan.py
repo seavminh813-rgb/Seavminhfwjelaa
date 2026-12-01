@@ -350,6 +350,21 @@ beats[14]["shots"][1]["size"] = "wide"
 beats[16]["place"]["trent"] = [-12.0, 1.5, -55]
 beats[33]["shots"] = [{"at": 0, "on": "wren", "size": "medium", "height": "chest", "az": 45}]
 
+# ---- round 3 (cloud test renders): hook second shot, hole shots wider, bell above Ozzie's hands, space closer
+beats[0]["shots"][1] = {"at": "w4", "on": "k1", "size": "medium", "height": "chest", "az": -15}
+for k in (2, 32, 37):
+    for sh in beats[k]["shots"]:
+        if sh["on"] == "prop:hole":
+            sh["size"] = "wide"
+beats[26]["do"][0]["h"] = 5.5
+for k in (28, 29):
+    beats[k]["flying"] = {"ozzie": 5.5}
+beats[29]["shots"][0]["az"] = 15
+beats[4]["shots"][0]["size"] = "close"
+beats[36]["shots"][0]["size"] = "medium"
+
+beats[36]["place"] = {"coach": [0.0, 0.0, 0], "trent": [-3.4, -1.5, 15], "kevin": [3.4, -2.0, -15]}
+
 for b in beats:                                  # moving props start where their path starts
     for pr in b.get("props", []):
         if pr.get("path") and "pos" not in pr:

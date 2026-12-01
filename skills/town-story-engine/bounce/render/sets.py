@@ -81,7 +81,7 @@ LOOKS["space"] = dict(         # outer space (Picked Last): black-blue void, har
     bloom=0.6, bloom_threshold=0.85, bloom_size=0.6, haze=None,
     dof=((16.0, 0.0), (10.0, 2.0), (5.5, 4.0)),
     sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#ffffff", angle=2.0, shadow=False),
-    ambient=dict(color="#3b4a8a", strength=0.45), lights=1.0)
+    ambient=dict(color="#6878c0", strength=0.9), lights=1.0)
 LOOKS["room"] = dict(          # bedroom: warm lamp + window daylight
     exposure=0.3, sat=1.05, contrast=0.04, lift=(0.01, 0.0, 0.0),
     bloom=0.4, bloom_threshold=0.9, bloom_size=0.5, haze=None,

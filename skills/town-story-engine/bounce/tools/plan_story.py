@@ -775,13 +775,13 @@ def build_beat(plan, i):
                    face=d.get("face", "scream"))
             launch_up(a, t, d.get("h", 70.0), d.get("dur", 0.9))
             a.show(t + d.get("dur", 0.9), False)
-            S.effect(t, "dust", pos=(px, py, 0.0), n=12, spread=2.6, size=0.8)
+            S.effect(t, "dust", pos=(px, py, 0.0), n=7, spread=2.2, size=0.5)
             S.effect(t, "impact", pos=(px, py, 0.05), style="ground", radius=2.4)
             S.effect(t, "flash", color="#fff7d6", half=1.5, peak=0.35, frames=4)
             S.effect(t, "sfx", name="whoosh", gain=1.0)
             S.effect(t + 0.05, "sfx", name="thud", gain=0.6)
             for k in range(5):
-                S.effect(t + 0.08 * k, "dust", pos=(px, py, 1.5 + 6.0 * k * k / 4.0), n=4, spread=0.9, size=0.7)
+                S.effect(t + 0.08 * k, "dust", pos=(px, py, 1.5 + 6.0 * k * k / 4.0), n=2, spread=0.6, size=0.45)
             reactions.append((t, a))
         elif verb == "rumble":                       # {"until": "w5"}: shaking floor under someone
             t_end = at(d["until"]) if "until" in d else t + 1.0
