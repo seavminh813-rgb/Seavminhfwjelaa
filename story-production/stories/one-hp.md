@@ -1,6 +1,6 @@
 # 1 HP (`one_hp`)
 
-Status: Skill Selection Report, waiting for approval | Engine: `town-story-engine` | Started: 2026-12-01
+Status: DONE, delivered 2026-12-01 (cloud 720x1280 preview, samples 8, 192 min; upscaled to 1080x1920) | Engine: `town-story-engine` | Started: 2026-12-01
 User request: master prompt `story-production/prompts/one-hp-master-prompt.md` ("In this world, every Roblox player
 spawns with a random amount of HP... and if it hits zero, your account gets deleted forever").
 

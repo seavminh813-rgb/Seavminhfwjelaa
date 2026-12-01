@@ -20,9 +20,12 @@ Update during production, not only at the end. One file per story in `stories/<s
 
 ## Used characters (never reuse; see SYSTEM.md standing rule)
 - future-library: Leo (avatar `red`), Jax (`jax`), Mom (`mom`), the teacher (`teacher_f`), Miss Hush (`misshush`).
-- Avatar folders already seen on screen: red, jax, mom, teacher_f, misshush. New stories build new mixes.
+- picked-last: Ozzie (`ozzie`), Wren (`wren`), Coach Boulder (`coach_boulder`), Trent (`trent`), Kevin (`kevin`);
+  extras theo, lily, milo, ivy, dex.
+- one-hp: Nico (`nico`), Blaze (`blaze`), Tikka (`tikka`), Rook (`rook`); extras ohp_x1..ohp_x6.
+- Avatar folders already seen on screen: red, jax, mom, teacher_f, misshush, plus every folder above. New stories build new mixes.
 
 ## Stories
 - future-library (idea #20, 67 s): finished, HQ video delivered 2026-11-30.
 - picked-last: staged (check 0 problems), rendering on the PC.
-- one-hp: Skill Selection Report written 2026-12-01, waiting for approval.
+- one-hp (60 s): finished, delivered 2026-12-01 (cloud 720x1280 preview samples 8 took 192 min, upscaled to 1080x1920).
