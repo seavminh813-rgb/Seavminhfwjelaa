@@ -29,3 +29,4 @@ Update during production, not only at the end. One file per story in `stories/<s
 - future-library (idea #20, 67 s): finished, HQ video delivered 2026-11-30.
 - picked-last: staged (check 0 problems), rendering on the PC.
 - one-hp (60 s): finished, delivered 2026-12-01 (cloud 720x1280 preview samples 8 took 192 min, upscaled to 1080x1920).
+- level-zero: Skill Selection Report + script draft written 2026-12-01, waiting for approval.
