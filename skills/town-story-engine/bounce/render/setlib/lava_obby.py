@@ -83,5 +83,5 @@ def build(rng, lk):
     K.area_light((0.0, 2.0, -12.0), (60.0, 40.0), 3500.0, "#ff7a2e", shadow=False, square=True)
     K.area_light((-6.0, -14.0, 22.0), (20.0, 20.0), 2500.0, "#8fb4ff", shadow=True,
                  rot=(math.radians(-35), 0.0, 0.0), square=True)
-    S.point((-4.0, 10.0, 6.0), "#ffd7b0", 600.0, 2.0)
+    S.point((-4.0, 10.0, 6.0), "#ffd7b0", 1500.0, 2.0)
     S.point((4.0, BRIDGE_Y + 1.0, -4.0), "#ff6a00", 800.0, 2.0)

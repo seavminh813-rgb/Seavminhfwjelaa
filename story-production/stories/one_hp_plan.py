@@ -309,6 +309,13 @@ beats[24]["shots"][1] = {"at": "w2", "on": "blaze", "size": "wide", "height": "c
 beats[29]["place"].update({"tikka": [-4.5, 3.0, -150], "rook": [4.5, 3.0, 150], "x1": [-9.0, -0.5, -120],
                            "x3": [9.0, -0.5, 120], "x5": [-3.0, -6.5, 10], "x6": [3.0, -6.5, -10]})
 
+# ---- round 2 (cloud test renders): shot az is relative to the subject's facing, so Nico faces the camera on the
+# bridge (yaw 20) and Blaze stays out of his shots; the "hungry lava" shot looks down past Nico
+for k in (21, 22, 23, 24, 25):
+    beats[k]["place"]["nico"][2] = 20
+beats[18]["shots"][1] = {"at": "w2", "on": "nico", "size": "wide", "height": "high", "az": 10}
+beats[18]["frames"] = []
+
 for b in beats:                                  # moving props start where their path starts
     for pr in b.get("props", []):
         if pr.get("path") and "pos" not in pr:
