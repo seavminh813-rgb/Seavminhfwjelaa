@@ -918,6 +918,79 @@ def raindrop(k):
     k.cyl(0.25, 0.5, (0, 0, 0.75), "#7dd3fc", r2=0.01, rough=0.1, bevel=0.0)
 
 
+def sword(k):
+    """A chunky Roblox classic sword (held; blade points along +y from the fist)."""
+    k.box((0.22, 3.2, 0.5), (0, 2.0, 0.0), "#cbd5e1", rough=0.2, bevel=0.04)
+    k.box((0.24, 0.5, 0.36), (0, 3.75, 0.0), "#e2e8f0", rough=0.2, bevel=0.1)
+    k.box((0.3, 0.3, 1.5), (0, 0.35, 0.0), "#a16207", rough=0.6, bevel=0.05)
+    k.box((0.26, 0.9, 0.3), (0, -0.25, 0.0), "#713f12", rough=0.7, bevel=0.05)
+
+
+def sword_floor(k):
+    """The same sword lying flat on the floor (blade along +x), for "can't lift it" shots."""
+    k.box((3.2, 0.5, 0.22), (0.8, 0, 0.11), "#cbd5e1", rough=0.2, bevel=0.04)
+    k.box((0.3, 1.5, 0.3), (-0.95, 0, 0.15), "#a16207", rough=0.6, bevel=0.05)
+    k.box((0.9, 0.26, 0.26), (-1.55, 0, 0.13), "#713f12", rough=0.7, bevel=0.05)
+
+
+def coin(k):
+    """A gold Roblox-style coin (stands on edge, face toward +y)."""
+    k.cyl(0.42, 0.12, (0, 0, 0.42), "#facc15", rot=(90, 0, 0), rough=0.25, emit=0.6, bevel=0.02)
+    k.cyl(0.3, 0.14, (0, 0, 0.42), "#eab308", rot=(90, 0, 0), rough=0.25, emit=0.4, bevel=0.0)
+
+
+def dummy(k):
+    """A training dummy: post on a round base, sack body and head, a LEVEL 1 plate on its chest (front +y)."""
+    k.cyl(1.1, 0.3, (0, 0, 0.15), "#57534e", rough=0.8)
+    k.cyl(0.2, 2.2, (0, 0, 1.3), "#78350f", rough=0.8)
+    k.box((1.9, 1.1, 2.0), (0, 0, 3.0), "#d6b98c", rough=0.9, bevel=0.2)
+    k.box((1.3, 1.1, 1.1), (0, 0, 4.6), "#d6b98c", rough=0.9, bevel=0.2)
+    k.box((2.6, 0.35, 0.35), (0, 0, 3.4), "#78350f", rough=0.8)
+    k.box((0.25, 0.08, 0.25), (-0.3, 0.57, 4.75), "#1f2937", rough=0.6, bevel=0.0)
+    k.box((0.25, 0.08, 0.25), (0.3, 0.57, 4.75), "#1f2937", rough=0.6, bevel=0.0)
+    k.box((1.5, 0.08, 0.5), (0, 0.58, 3.0), "#111827", rough=0.5, bevel=0.02)
+    k.text("LV 1", (0, 0.64, 2.86), 0.34, "#ffffff", emit=1.5)
+
+
+def zero_statue(k):
+    """The Zero Zone statue: a grey stone figure on a pedestal holding a giant glowing 0 over its head (front +y)."""
+    st, st2 = "#6b7280", "#4b5563"
+    k.box((4.4, 4.4, 2.0), (0, 0, 1.0), st2, rough=0.9, bevel=0.15)
+    k.box((4.8, 4.8, 0.35), (0, 0, 2.15), st, rough=0.9, bevel=0.1)
+    for x in (-0.55, 0.55):
+        k.box((1.0, 1.0, 2.2), (x, 0, 3.45), st, rough=0.9, bevel=0.08)
+    k.box((2.2, 1.1, 2.2), (0, 0, 5.65), st, rough=0.9, bevel=0.08)
+    k.box((1.4, 1.2, 1.3), (0, 0, 7.4), st, rough=0.9, bevel=0.15)
+    for x in (-1.6, 1.6):
+        k.box((0.9, 0.9, 2.6), (x, 0, 7.6), st, rough=0.9, bevel=0.08)
+    k.torus(1.55, 0.42, (0, 0, 10.4), "#f8fafc", rot=(90, 0, 0), emit=6.0, rough=0.4)
+    k.box((0.6, 0.5, 0.2), (0, 0.3, 9.0), "#f8fafc", emit=4.0, bevel=0.0)
+    k.text("0", (0, 2.3, 0.9), 1.0, "#e5e7eb", emit=1.2)
+
+
+def brick_wall(k):
+    """A chunk of building wall (6 wide, 7 tall) in red bricks, front +y (it bursts when punched)."""
+    for r in range(7):
+        off = 0.5 if r % 2 else 0.0
+        for c in range(6):
+            x = -2.5 + c + off
+            if x > 2.6:
+                continue
+            k.box((0.95, 1.0, 0.9), (x, 0, 0.5 + r), "#b91c1c" if (r + c) % 3 else "#991b1b", rough=0.8, bevel=0.04)
+
+
+def brick(k):
+    """One loose brick (flying debris)."""
+    k.box((0.95, 0.6, 0.5), (0, 0, 0.25), "#b91c1c", rough=0.8, bevel=0.04)
+
+
+def spawn_cracked(k):
+    """A broken old spawn pad, tilted and split in two, grey with a dead logo."""
+    k.box((3.4, 6.8, 0.35), (-1.8, 0, 0.17), "#4b5563", rot=(0, 6, 0), rough=0.9, bevel=0.06)
+    k.box((3.2, 6.8, 0.35), (1.9, 0.2, 0.35), "#4b5563", rot=(0, -12, 4), rough=0.9, bevel=0.06)
+    k.box((2.6, 2.6, 0.1), (-1.6, 0.4, 0.4), "#9ca3af", rot=(0, 6, 45), rough=0.8, bevel=0.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -926,7 +999,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon padlock door_locked "
     "book book_leo book_glow book_open page_jax page_pizza page_leo book_blank banana banana_peel umbrella clock_515 "
     "clock_540 clock_559 clock_600 bookcase due_stamp clock_255 clock_258 clock_300 school_bell whistle dodgeball "
-    "clipboard snowball laser_gun laser_bolt heart plank pixel pixel_blue raindrop").split()}
+    "clipboard snowball laser_gun laser_bolt heart plank pixel pixel_blue raindrop sword sword_floor coin dummy zero_statue brick_wall brick spawn_cracked").split()}
 
 
 def build(name, parent=None):

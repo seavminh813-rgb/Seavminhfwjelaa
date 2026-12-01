@@ -1,0 +1,10 @@
+{
+  "use": "Zero Zone, forbidden grey abandoned area, keep out gate, broken spawn pads, zero statue, fog, Level 0 passive",
+  "look": "zero",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-10, -16, 10, 10],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}

@@ -184,6 +184,19 @@ def launch_up(a, s, h=70.0, dur=0.9):
                 "larm.raise": -8, "rarm.raise": -8}
 
 
+def knock_away(a, s, dx, dy, h=6.0, dur=0.8, spin=720.0, land=False):
+    """Knocked flying from s: arcs (dx, dy) studs away, peak h, tumbling; stays there (land) or keeps rising."""
+    @a.layer
+    def fn(actor, t):
+        if t <= s:
+            return {}
+        u = min(1.0, (t - s) / dur)
+        z = 4.0 * h * u * (1.0 - u) if land else h * (2.0 * u - u * u) + 0.5 * h * u * u
+        return {"root.x": dx * u, "root.y": dy * u, "root.z": z, "torso.pitch": -spin * u if u < 1.0 or not land else 0,
+                "larm.swing": 150 * min(1.0, u * 5), "rarm.swing": 130 * min(1.0, u * 5),
+                "lleg.swing": 30 * min(1.0, u * 5), "rleg.swing": -30 * min(1.0, u * 5)}
+
+
 def rumble(a, s, e, amp=0.08):
     """Feet shake in place from s to e (the floor under them is about to fire)."""
     @a.layer
@@ -783,6 +796,35 @@ def build_beat(plan, i):
             for k in range(5):
                 S.effect(t + 0.08 * k, "dust", pos=(px, py, 1.5 + 6.0 * k * k / 4.0), n=2, spread=0.6, size=0.45)
             reactions.append((t, a))
+        elif verb == "punch":                        # {"to": "pax" | [x, y]}: wind-up, then a big swing (hit at
+            tg = d.get("to")                         #   act.slap_contact(t)); impact burst + thud at the contact
+            if isinstance(tg, str):
+                tx, ty = actors[tg].value("root.x", t), actors[tg].value("root.y", t)
+            else:
+                tx, ty = tg
+            W.release(a, t - F)
+            A.slap(a, t, side=d.get("side", "r"), victim_xy=(tx, ty))
+            tc = A.slap_contact(t)
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            hx, hy = px + (tx - px) * 0.6, py + (ty - py) * 0.6
+            S.effect(tc, "impact", pos=(hx, hy, 3.0), style="burst", radius=d.get("radius", 2.0))
+            S.effect(tc, "flash", color="#ffffff", half=1.5, peak=d.get("flash", 0.3), frames=3)
+            S.effect(tc, "sfx", name="punch", gain=0.9)
+            S.effect(t, "sfx", name="whoosh", gain=0.6)
+            if d.get("face"):
+                a.face(tc, d["face"])
+            reactions.append((t, a))
+        elif verb == "knock":                        # {"to": [dx, dy] studs, "h": 6, "dur": 0.8, "land": false,
+            #                                          "gone": true}: knocked flying (flick / punch), tumbling
+            W.release(a, t - F)
+            dx, dy = d.get("to", [0.0, -30.0])
+            knock_away(a, t, dx, dy, d.get("h", 6.0), d.get("dur", 0.8), d.get("spin", 720.0), d.get("land", False))
+            a.face(t, d.get("face", "scream"))
+            if d.get("gone", not d.get("land", False)):
+                a.show(t + d.get("dur", 0.8), False)
+            S.effect(t, "sfx", name="whoosh", gain=0.9)
+            S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=4, area=1.0)
+            reactions.append((t, a))
         elif verb == "rumble":                       # {"until": "w5"}: shaking floor under someone
             t_end = at(d["until"]) if "until" in d else t + 1.0
             rumble(a, t, t_end, d.get("amp", 0.08))
@@ -852,8 +894,9 @@ def build_beat(plan, i):
                 tt += sg["flicker"] * (1 if not on else 3)
                 on = not on
             vis.sort(key=lambda v: v[0])
+        path = [[at(k[0])] + list(k[1:4]) for k in sg.get("path", [])]   # "path": [[t, x, y, z], ...] moving sign
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
-                            size=sg.get("size", 1.0), name="sign"))
+                            size=sg.get("size", 1.0), name="sign", path=path))
         if sg.get("sfx", "ding"):                    # "sfx": null = silent (HP bars)
             S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     for pr in b.get("props", []):

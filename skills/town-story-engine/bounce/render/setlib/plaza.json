@@ -1,0 +1,10 @@
+{
+  "use": "Roblox city server spawn plaza, spawn pad, levels over heads, bank building punch, shop, arena gate, training yard dummies, street",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -10, 14, 8],
+  "regions": [],
+  "lanes": [[-30, 12.0, 30, 12.0]],
+  "spots": [[-6.0, 5.0, 200], [7.0, 5.0, 160]]
+}

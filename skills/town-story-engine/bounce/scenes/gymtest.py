@@ -24,6 +24,10 @@ def build():
         C.shot(S, 4 / 24, kid, size="wide", height="ground", az=0, move="hold")
         C.shot(S, 5 / 24, kid, size="medium", height="chest", az=60, move="hold")
         return S
+    for item in filter(None, os.environ.get("PROPS", "").split(";")):     # PROPS="zero_statue:0,-12,0;dummy:3,2,0"
+        nm, xyz = item.split(":")
+        S.props.append(dict(kind="lib", prop=nm, name=nm, pos=tuple(float(v) for v in xyz.split(",")), yaw=0,
+                            size=propinfo.size(nm)))
     if SET != "gym":
         for k, (sz, h, az) in enumerate((("wide", "chest", 0), ("wide", "high", 35), ("medium", "chest", -25),
                                          ("wide", "ground", 20), ("medium", "high", -60), ("wide", "chest", 80))):

@@ -107,6 +107,14 @@ PROPS = {
     "pixel":        dict(size=(0.45, 0.45, 0.45)),
     "pixel_blue":   dict(size=(0.45, 0.45, 0.45)),
     "raindrop":     dict(size=(0.6, 0.6, 1.3)),
+    "sword":        dict(size=(0.5, 4.2, 1.5), hand=True),
+    "sword_floor":  dict(size=(4.2, 1.5, 0.3)),
+    "coin":         dict(size=(0.85, 0.15, 0.85)),
+    "dummy":        dict(size=(2.6, 2.2, 5.2)),
+    "zero_statue":  dict(size=(4.8, 4.8, 12.0)),
+    "brick_wall":   dict(size=(6.0, 1.0, 7.0)),
+    "brick":        dict(size=(0.95, 0.6, 0.5)),
+    "spawn_cracked": dict(size=(7.0, 7.0, 0.6)),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 

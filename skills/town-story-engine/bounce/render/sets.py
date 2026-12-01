@@ -105,6 +105,13 @@ LOOKS["lava"] = dict(LOOKS["dusk"],     # the Forbidden Obby (1 HP): dark red sk
     ambient=dict(color="#c0604a", strength=0.6),
     sky=[(0.0, "#ff7a3d"), (0.08, "#c2361b"), (0.3, "#5c1010"), (1.0, "#1a0606")],
     clouds=[(0.5, "#6b1d12"), (0.75, "#a33a1f")])
+LOOKS["zero"] = dict(LOOKS["day"],   # the Zero Zone (Level Zero): grey-blue overcast, colour drained, cold fog
+    exposure=-0.1, sat=0.55, contrast=0.1,
+    haze=dict(color="#8a94a6", start=18.0, scale=60.0, max=0.85),
+    sun=dict(energy=1.2, elev=45.0, az=-30.0, color="#dfe7f5", angle=8.0),
+    ambient=dict(color="#9aa4bd", strength=0.75),
+    sky=[(0.0, "#a6aebd"), (0.3, "#7b8494"), (1.0, "#3c4350")],
+    clouds=[(0.5, "#6b7280"), (0.75, "#9ca3af")])
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}
@@ -1249,6 +1256,9 @@ def _sign(p, fps):
     for (tt, sc) in ((max(0.0, s0 - 0.01), 0.001), (s0, 0.2), (s0 + 0.12, 1.2), (s0 + 0.22, 1.0)):
         root.scale = (sc, sc, sc)
         root.keyframe_insert("scale", frame=int(round(tt * fps)) + 1)
+    for (tt, px, py, pz) in p.get("path", []):          # moving sign (a level tag flying to another head)
+        root.location = (px, py, pz)
+        root.keyframe_insert("location", frame=int(round(tt * fps)) + 1)
     return root
 
 

@@ -1,0 +1,13 @@
+{
+ "pax":   {"head": "remy", "torso": "ben", "arms": "ben", "legs": "gary", "shirt_hue": "#94a3b8", "pants_hue": "#334155", "height": 0.9},
+ "brick": {"head": "fogg", "acc": "none", "torso": "doctor_suit", "arms": "doctor_suit", "legs": "dad", "shirt_hue": "#dc2626", "pants_hue": "#111827", "height": 1.15},
+ "juno":  {"head": "zoe", "torso": "tess", "arms": "tess", "legs": "mia", "shirt_hue": "#facc15", "height": 0.75},
+ "vexa":  {"head": "mia", "torso": "rosa", "arms": "rosa", "legs": "skye", "shirt_hue": "#9333ea", "height": 1.0},
+ "moss":  {"head": "ben", "torso": "kai", "arms": "kai", "legs": "principal", "shirt_hue": "#15803d", "height": 1.0},
+ "lz_x1": {"head": "gary", "torso": "santa", "arms": "santa", "legs": "dad", "shirt_hue": "#0ea5e9", "height": 1.1},
+ "lz_x2": {"head": "nora", "torso": "mia", "arms": "mia", "legs": "tess", "shirt_hue": "#f472b6"},
+ "lz_x3": {"head": "kai", "torso": "pizza_guy", "arms": "pizza_guy", "legs": "ben", "shirt_hue": "#f97316"},
+ "lz_x4": {"head": "tess", "torso": "nora", "arms": "nora", "legs": "zoe", "shirt_hue": "#14b8a6", "height": 0.85},
+ "lz_x5": {"head": "principal", "acc": "none", "torso": "dad_rain", "arms": "dad_rain", "legs": "doctor", "shirt_hue": "#7c3aed", "height": 1.05},
+ "lz_x6": {"head": "skye", "torso": "remy", "arms": "remy", "legs": "kai", "shirt_hue": "#84cc16", "height": 0.9}
+}
