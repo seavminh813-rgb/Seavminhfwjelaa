@@ -1,6 +1,6 @@
 # Never Hit LEVEL 0 (`level_zero`)
 
-Status: approved 2026-12-01; staged (check 0 problems), cloud render 720x1280 preview running | Engine: `town-story-engine` | Started: 2026-12-01
+Status: approved 2026-12-01; staged (check 0 problems), DONE: cloud render 720x1280 preview (176 min, CPU) upscaled to 1080x1920, delivered 2026-12-01. Known nit: some captions overlap level tags (beats with LEVEL 100/LEVEL 0 signs near top) | Engine: `town-story-engine` | Started: 2026-12-01
 User request: master prompt "In this world, your age determines your power" (the body of the prompt uses levels
 0-100 over each head, so the story uses levels; "age" only appears in the title line).
 
