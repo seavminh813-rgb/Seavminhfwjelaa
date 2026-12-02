@@ -47,6 +47,9 @@ STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 96
 # "word_caps": same word captions in ALL CAPS, high on screen (baseline 17 % down) so faces and action in the lower
 # two-thirds stay clear. Opt in per clip with "captions": "caps_high" in plan.json (2026-11-29, Xenost study).
 STYLES["word_caps"] = dict(STYLES["word"], base=0.17)
+# "word_caps_mid": ALL CAPS at mid-screen (baseline 55 % down), for clips whose overhead signs sit in the top band
+# (level tags in level_zero, user 2026-12-02). Opt in with "captions": "caps_mid" in plan.json.
+STYLES["word_caps_mid"] = dict(STYLES["word"], base=0.55)
 _font_cache = {}
 
 

@@ -435,7 +435,7 @@ for b in beats:                                  # moving props start where thei
             k = pr["path"][0]
             pr["pos"] = [k[1], k[2], k[4] if len(k) > 4 else 0.0]
 
-plan = {"cast": CAST, "captions": "caps_high", "avoid_extras": AVOID, "beats": beats}
+plan = {"cast": CAST, "captions": "caps_mid", "avoid_extras": AVOID, "beats": beats}
 script = open(os.path.join(CLIP, "script.txt"), encoding="utf8").read().split()
 words = [w for b in beats for w in b["text"].split()]
 if words != script:

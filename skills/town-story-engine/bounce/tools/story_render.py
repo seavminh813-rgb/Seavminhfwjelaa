@@ -110,8 +110,11 @@ if os.path.exists(cp):                         # show the spoken language
     words, times = c["words"], c["times"]
 cap_mode = "word"                              # plan.json "captions": "caps_high" -> ALL CAPS, high on screen
 try:
-    if json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")).get("captions") == "caps_high":
+    _cm = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")).get("captions")
+    if _cm == "caps_high":
         cap_mode = "word_caps"
+    elif _cm == "caps_mid":                     # ALL CAPS, middle of the screen
+        cap_mode = "word_caps_mid"
 except (OSError, ValueError):
     pass
 caps = []
@@ -119,7 +122,7 @@ for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
     text = w.strip('".,!?;:¿¡')
-    text = text.upper() if cap_mode == "word_caps" else text.lower()
+    text = text.upper() if cap_mode.startswith("word_caps") else text.lower()
     if text:
         caps.append([t0, t1, text, cap_mode])
 data = dict(fps=FPS, captions=caps, effects=[])
